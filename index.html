@@ -185,6 +185,9 @@
       if ($remember.checked) lsSet(STORE_KEY, password);
       else lsDel(STORE_KEY);
 
+      // 视频（videos/epN.bin）用同一个密码解密：只在本标签页内暂存，关掉标签页即清除
+      try { sessionStorage.setItem('wqe_vid_pw', password); } catch (e) {}
+
       say('正在打开…', 'ok');
 
       document.open();
